@@ -27,6 +27,7 @@ class CNN(nn.Module):
 
         # Layer 1
         self.conv1 = nn.Conv2d(in_channels=in_channels, out_channels=16, kernel_size=3)
+
         # Layer 2
         self.conv2 = nn.Conv2d(in_channels=16, out_channels=32, kernel_size=3)
 
@@ -251,16 +252,16 @@ def main():
 
         _, test_set = load_data(dataset_name=info["dataset"], batch_size=64)  # Load test set to determine filename
 
-        if os.path.exists(info["filename"]):
+            #if os.path.exists(info["filename"]):
             # Scenario A: We already have the brain
-            load_model(info["model"], info["filename"], device)
-        else:
+            #   load_model(info["model"], info["filename"], device)
+            #else:
             # Scenario B: We need to train from scratch
-            train_loader, _ = load_data(dataset_name=info["dataset"], batch_size=64)
-            optimizer = optim.Adam(info["model"].parameters(), lr=0.001)
+        train_loader, _ = load_data(dataset_name=info["dataset"], batch_size=64)
+        optimizer = optim.Adam(info["model"].parameters(), lr=0.001)
 
-            train_model(info["model"], train_loader, criterion, optimizer, info["epochs"], device)
-            save_model(info["model"], info["filename"])  # Save it for next time!
+        train_model(info["model"], train_loader, criterion, optimizer, info["epochs"], device)
+        save_model(info["model"], info["filename"])  # Save it for next time!
 
         # Finally, test and visualize (runs for both scenarios)
         accuracies[name] = calculate_accuracy(info["model"], test_set, device)
